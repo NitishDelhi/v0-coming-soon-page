@@ -23,11 +23,17 @@ function calculateTimeLeft(targetDate: Date): TimeLeft {
 }
 
 export function CountdownTimer({ targetDate }: { targetDate: Date }) {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(
-    calculateTimeLeft(targetDate)
-  );
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
+    setTimeLeft(calculateTimeLeft(targetDate));
     const timer = setInterval(() => {
       setTimeLeft(calculateTimeLeft(targetDate));
     }, 1000);
@@ -42,7 +48,9 @@ export function CountdownTimer({ targetDate }: { targetDate: Date }) {
   ];
 
   return (
-    <div className="flex items-center gap-3 md:gap-6">
+    <div
+      className={`flex items-center gap-3 md:gap-6 transition-opacity duration-500 ${mounted ? "opacity-100" : "opacity-0"}`}
+    >
       {units.map((unit, i) => (
         <div key={unit.label} className="flex items-center gap-3 md:gap-6">
           <div className="flex flex-col items-center">
